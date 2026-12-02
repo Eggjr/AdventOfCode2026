@@ -7,7 +7,7 @@ use std::cmp::Reverse;
 
 fn main() {
     let args : Vec<String> = env::args().collect(); 
-    let (part, file_name) = match parse_args(&args){
+    let (part, file_name) = match common::parse_args(&args){
         Ok(tup) => tup,
         Err(msg) => {
             eprintln!("{}", msg);
@@ -16,34 +16,16 @@ fn main() {
     };
     let ids = match process_file(file_name){
         Ok(ids) => ids,
-        Err(msg) => print_and_exit(&msg),
+        Err(msg) => common::print_and_exit(&msg),
     };
-    let product;
-    if part == "part1"{
-        product = product_of_most_common_n(&ids, 3);
-    }
-    else if part == "part2"{
-        product = product_of_least_common_n(&ids, 3);
-    }
-    else{
-        print_and_exit("Invalid Part passed\nUsage: cargo run --release -p day01 part[1|2] file.txt");
-    }
-        
+    let product : usize = if part == "part1"{
+        product_of_most_common_n(&ids, 3)
+    } else if part == "part2"{
+        product_of_least_common_n(&ids, 3)
+    } else{
+        common::print_and_exit("Invalid Part passed\nUsage: cargo run --release -p day01 part[1|2] file.txt");
+    };
     println!("The product was {}", product);
-}
-
-fn print_and_exit(msg: &str) -> !{
-    eprintln!("{}", msg);
-    process::exit(1);
-}
-
-fn parse_args(args : &[String]) -> Result<(&str, &str), String>{
-    if args.len() < 3{
-        return Err(String::from("Too Few Args Provided\nUsage: cargo run --release -p day01 part[1|2] file.txt"));
-    }
-    let part = &args[1];
-    let file_name = &args[2];
-    Ok((part, file_name))
 }
 
 fn process_file(file_name : &str) -> Result<Vec<usize>, String>{
