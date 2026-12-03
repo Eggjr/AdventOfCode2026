@@ -55,7 +55,7 @@ fn main() {
         moves.sort();
         calculate_distance(&moves)
     } else {
-        common::print_and_exit("Invalid Part passed\nUsage: cargo run --release -p day01 part[1|2] file.txt");
+        common::print_and_exit("Invalid Part passed\nUsage: cargo run --release -p day01 part[1|2] file.txt")
     };
     println!("The distance is {}", distance);
 }
